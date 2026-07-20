@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 
+// Helper to resolve public assets correctly on GitHub Pages and local dev
+const getAssetPath = (path) => {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  return import.meta.env.BASE_URL + cleanPath;
+};
+
 const projectData = [
   {
     id: "food-truck",
@@ -13,10 +21,10 @@ const projectData = [
 This project delivers a rich interactive 3D web experience featuring scroll-driven claymation frame animation, custom bakery ambient audio controls with Web Audio APIs, responsive preloader sequences, and dynamic product ordering workflows built with Vite and vanilla JS.`,
     tags: ["Vite", "JavaScript (ES6+)", "3D Scrollytelling", "HTML5 / CSS3", "Web Audio API"],
     liveUrl: "https://mystery6174.github.io/Food-truck-mumbai/",
-    thumbnail: "/foodtruck_thumb.png",
+    thumbnail: "foodtruck_thumb.png",
     images: [
-      "/foodtruck_thumb.png",
-      "/foodtruck_interior.png"
+      "foodtruck_thumb.png",
+      "foodtruck_interior.png"
     ],
     documents: []
   },
@@ -32,13 +40,13 @@ This project delivers a rich interactive 3D web experience featuring scroll-driv
 It features a responsive dynamic user interface, streamlined catalog navigation, secure ordering mechanisms, and robust backend product catalog management capabilities.`,
     tags: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
     liveUrl: "https://croshru-store.vercel.app/",
-    thumbnail: "/croshru_thumb.png",
+    thumbnail: "croshru_thumb.png",
     images: [
-      "/croshru_thumb.png",
-      "/1-1.png", "/1-2.png", "/1-3.png", "/1-4.png", "/1-5.png", "/1-6.png"
+      "croshru_thumb.png",
+      "1-1.png", "1-2.png", "1-3.png", "1-4.png", "1-5.png", "1-6.png"
     ],
     documents: [
-      { name: "Research & Analysis Paper", url: "/croshru_paper.pdf", type: "PDF" }
+      { name: "Research & Analysis Paper", url: "croshru_paper.pdf", type: "PDF" }
     ]
   },
   {
@@ -52,16 +60,16 @@ It features a responsive dynamic user interface, streamlined catalog navigation,
 
 Built using an ESP32 microcontroller, flex sensors, and accelerometers, the glove maps hand gestures into real-time digital text. This data is transmitted seamlessly to a custom cross-platform mobile companion application built using Flutter, providing an intuitive boundary-free communication experience.`,
     tags: ["ESP32", "Flutter", "Sensors", "IoT", "Bluetooth / Wireless", "Mobile App"],
-    thumbnail: "/edusign_logo.jpg",
+    thumbnail: "edusign_logo.jpg",
     images: [
-      "/edusign_logo.jpg",
-      "/1.jpg", "/2.jpg", "/3.jpg", "/4.jpg", "/5.jpg", "/6.jpg",
-      "/7.jpg", "/8.jpg", "/9.jpg", "/10.jpg", "/11.jpg", "/12.jpg",
-      "/13.jpg", "/14.jpg", "/15.jpg", "/16.jpg"
+      "edusign_logo.jpg",
+      "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg",
+      "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.jpg", "12.jpg",
+      "13.jpg", "14.jpg", "15.jpg", "16.jpg"
     ],
     documents: [
-      { name: "Project Report PDF", url: "/edusign_report.pdf", type: "PDF" },
-      { name: "Circuit Diagram Schema", url: "/edusign_circuit.png", type: "IMAGE" }
+      { name: "Project Report PDF", url: "edusign_report.pdf", type: "PDF" },
+      { name: "Circuit Diagram Schema", url: "edusign_circuit.png", type: "IMAGE" }
     ]
   },
   {
@@ -75,16 +83,16 @@ Built using an ESP32 microcontroller, flex sensors, and accelerometers, the glov
 
 The system interfaces with location services APIs to run a dynamic 2-kilometer proximity boundary validation before unlocking quiz question sets, storing student scores reliably using a local SQLite database architecture.`,
     tags: ["Android SDK", "Java", "Gradle", "SQLite", "GPS Location APIs"],
-    thumbnail: "/quiz_logo.png",
+    thumbnail: "quiz_logo.png",
     images: [
-      "/quiz_dashboard.png",
-      "/quiz_paths.png",
-      "/quiz_question.png",
-      "/quiz_map.png",
-      "/quiz_logo.png"
+      "quiz_dashboard.png",
+      "quiz_paths.png",
+      "quiz_question.png",
+      "quiz_map.png",
+      "quiz_logo.png"
     ],
     documents: [
-      { name: "MAD Course Microproject Documentation", url: "/location-based quiz system report.pdf", type: "PDF" }
+      { name: "MAD Course Microproject Documentation", url: "location-based quiz system report.pdf", type: "PDF" }
     ]
   }
 ];
@@ -109,7 +117,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="relative max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
-
+      
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
@@ -130,10 +138,11 @@ export default function Projects() {
             <button
               key={cat}
               onClick={() => setActiveTab(cat)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${activeTab === cat
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                activeTab === cat
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                }`}
+              }`}
             >
               {cat}
             </button>
@@ -153,7 +162,7 @@ export default function Projects() {
               {/* Thumbnail Container */}
               <div className="h-52 overflow-hidden bg-slate-100 relative border-b border-slate-100">
                 <img
-                  src={project.thumbnail}
+                  src={getAssetPath(project.thumbnail)}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
@@ -202,7 +211,7 @@ export default function Projects() {
                 <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-1">
                   {project.title}
                 </h3>
-
+                
                 <p className="text-xs font-mono text-slate-500 mb-3 font-medium">
                   {project.subtitle}
                 </p>
@@ -254,7 +263,7 @@ export default function Projects() {
       {activeProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 sm:p-6 backdrop-blur-md">
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
-
+            
             {/* Modal Header */}
             <div className="p-6 border-b border-slate-200 bg-slate-50 flex justify-between items-start sticky top-0 z-20">
               <div>
@@ -262,7 +271,7 @@ export default function Projects() {
                 <h3 className="text-2xl font-bold text-slate-900 mt-0.5">{activeProject.title}</h3>
                 <p className="text-xs text-slate-500">{activeProject.subtitle}</p>
               </div>
-
+              
               <div className="flex items-center space-x-3">
                 {activeProject.liveUrl && (
                   <a
@@ -290,20 +299,22 @@ export default function Projects() {
             <div className="flex border-b border-slate-200 px-6 bg-slate-50/50">
               <button
                 onClick={() => setModalTab('overview')}
-                className={`py-3 px-4 text-xs font-mono font-semibold border-b-2 transition ${modalTab === 'overview'
+                className={`py-3 px-4 text-xs font-mono font-semibold border-b-2 transition ${
+                  modalTab === 'overview'
                     ? 'border-emerald-600 text-emerald-700'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
-                  }`}
+                }`}
               >
                 Overview & Details
               </button>
-
+              
               <button
                 onClick={() => setModalTab('gallery')}
-                className={`py-3 px-4 text-xs font-mono font-semibold border-b-2 transition flex items-center space-x-1.5 ${modalTab === 'gallery'
+                className={`py-3 px-4 text-xs font-mono font-semibold border-b-2 transition flex items-center space-x-1.5 ${
+                  modalTab === 'gallery'
                     ? 'border-emerald-600 text-emerald-700'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
-                  }`}
+                }`}
               >
                 <span>Gallery & Screenshots</span>
                 <span className="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded text-[10px]">{activeProject.images.length}</span>
@@ -312,10 +323,11 @@ export default function Projects() {
               {activeProject.documents?.length > 0 && (
                 <button
                   onClick={() => setModalTab('docs')}
-                  className={`py-3 px-4 text-xs font-mono font-semibold border-b-2 transition flex items-center space-x-1.5 ${modalTab === 'docs'
+                  className={`py-3 px-4 text-xs font-mono font-semibold border-b-2 transition flex items-center space-x-1.5 ${
+                    modalTab === 'docs'
                       ? 'border-emerald-600 text-emerald-700'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
-                    }`}
+                  }`}
                 >
                   <span>Docs & Schematics</span>
                   <span className="bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded text-[10px]">{activeProject.documents.length}</span>
@@ -325,7 +337,7 @@ export default function Projects() {
 
             {/* Modal Body Content */}
             <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-white">
-
+              
               {/* Tab 1: Overview */}
               {modalTab === 'overview' && (
                 <div className="space-y-6">
@@ -377,7 +389,7 @@ export default function Projects() {
                         <span className="text-emerald-600 hover:underline font-semibold">View Gallery &rarr;</span>
                       </div>
                       <img
-                        src={activeProject.images[0]}
+                        src={getAssetPath(activeProject.images[0])}
                         alt={`${activeProject.title} preview`}
                         className="w-full max-h-64 object-contain rounded-lg bg-white border border-slate-200"
                       />
@@ -391,7 +403,7 @@ export default function Projects() {
                 <div className="space-y-4">
                   <div className="relative bg-slate-100 border border-slate-200 rounded-xl overflow-hidden p-2 min-h-[350px] flex items-center justify-center">
                     <img
-                      src={activeProject.images[selectedImageIdx]}
+                      src={getAssetPath(activeProject.images[selectedImageIdx])}
                       alt={`${activeProject.title} image view ${selectedImageIdx + 1}`}
                       className="max-h-[480px] w-auto object-contain mx-auto rounded-lg shadow-sm"
                     />
@@ -425,10 +437,11 @@ export default function Projects() {
                       <button
                         key={idx}
                         onClick={() => setSelectedImageIdx(idx)}
-                        className={`flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden border-2 transition ${selectedImageIdx === idx ? 'border-emerald-600 ring-2 ring-emerald-600/30' : 'border-slate-200 opacity-70 hover:opacity-100'
-                          }`}
+                        className={`flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden border-2 transition ${
+                          selectedImageIdx === idx ? 'border-emerald-600 ring-2 ring-emerald-600/30' : 'border-slate-200 opacity-70 hover:opacity-100'
+                        }`}
                       >
-                        <img src={imgUrl} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                        <img src={getAssetPath(imgUrl)} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -445,7 +458,7 @@ export default function Projects() {
                     {activeProject.documents.map((doc, dIdx) => (
                       <a
                         key={dIdx}
-                        href={doc.url}
+                        href={getAssetPath(doc.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         download
