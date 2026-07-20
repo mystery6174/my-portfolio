@@ -5,7 +5,8 @@ const getAssetPath = (path) => {
   if (!path) return '';
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-  return import.meta.env.BASE_URL + cleanPath;
+  const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+  return baseUrl + encodeURI(cleanPath);
 };
 
 const projectData = [
@@ -45,9 +46,7 @@ It features a responsive dynamic user interface, streamlined catalog navigation,
       "croshru_thumb.png",
       "1-1.png", "1-2.png", "1-3.png", "1-4.png", "1-5.png", "1-6.png"
     ],
-    documents: [
-      { name: "Research & Analysis Paper", url: "croshru_paper.pdf", type: "PDF" }
-    ]
+    documents: []
   },
   {
     id: "edusign",
@@ -69,6 +68,7 @@ Built using an ESP32 microcontroller, flex sensors, and accelerometers, the glov
     ],
     documents: [
       { name: "Project Report PDF", url: "edusign_report.pdf", type: "PDF" },
+      { name: "Project Report DOCX", url: "Edusign report.docx", type: "DOCX" },
       { name: "Circuit Diagram Schema", url: "edusign_circuit.png", type: "IMAGE" }
     ]
   },
@@ -92,7 +92,8 @@ The system interfaces with location services APIs to run a dynamic 2-kilometer p
       "quiz_logo.png"
     ],
     documents: [
-      { name: "MAD Course Microproject Documentation", url: "location-based quiz system report.pdf", type: "PDF" }
+      { name: "MAD Course Microproject PDF", url: "location-based quiz system report.pdf", type: "PDF" },
+      { name: "MAD Course Microproject DOCX", url: "location-based quiz system report.docx", type: "DOCX" }
     ]
   }
 ];
