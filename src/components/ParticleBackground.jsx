@@ -76,7 +76,11 @@ export default function ParticleBackground() {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.color + this.alpha + ')';
+        const isDark = document.documentElement.classList.contains('dark');
+        const colorPrefix = this.color.includes('51, 65, 85') 
+          ? (isDark ? 'rgba(148, 163, 184, ' : 'rgba(51, 65, 85, ')
+          : (isDark ? 'rgba(16, 185, 129, ' : 'rgba(5, 150, 105, ');
+        ctx.fillStyle = colorPrefix + this.alpha + ')';
         ctx.fill();
       }
     }
@@ -95,7 +99,9 @@ export default function ParticleBackground() {
 
           if (distance < maxDistance) {
             const opacity = 1 - distance / maxDistance;
-            ctx.strokeStyle = `rgba(5, 150, 105, ${opacity * 0.22})`;
+            const isDark = document.documentElement.classList.contains('dark');
+            const strokeColor = isDark ? `rgba(16, 185, 129, ${opacity * 0.18})` : `rgba(5, 150, 105, ${opacity * 0.22})`;
+            ctx.strokeStyle = strokeColor;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);

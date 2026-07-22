@@ -33,18 +33,18 @@ const achievements = [
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
+    <section id="certifications" className="relative max-w-6xl mx-auto px-6 py-20 border-t border-slate-200 dark:border-slate-800">
       <div className="max-w-4xl mx-auto">
         
         {/* Section Header */}
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700 mb-3">
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-400 mb-3">
           <span>HONORS & CREDENTIALS</span>
         </div>
         
-        <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-          Achievements & <span className="text-emerald-600">Certifications</span>
+        <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+          Achievements & <span className="text-emerald-600 dark:text-emerald-400">Certifications</span>
         </h2>
-        <p className="text-slate-600 text-base max-w-xl mb-10">
+        <p className="text-slate-600 dark:text-slate-400 text-base max-w-xl mb-10">
           Academic recognitions, technical microproject awards, and engineering documentation.
         </p>
 
@@ -53,25 +53,25 @@ export default function Certifications() {
           {achievements.map((item, idx) => (
             <div
               key={idx}
-              className="glass-card rounded-2xl p-6 border border-slate-200 hover:border-emerald-500/50 transition duration-200 flex flex-col justify-between"
+              className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition duration-200 flex flex-col justify-between"
             >
               <div>
                 <div className="flex justify-between items-start mb-3">
-                  <span className="text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                  <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-1 rounded-md">
                     {item.badge}
                   </span>
-                  <span className="text-xs font-mono text-slate-500">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                     {item.year}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 mb-1">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
                   {item.title}
                 </h3>
-                <p className="text-xs font-mono text-emerald-600 mb-3">
+                <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-3">
                   📍 {item.issuer}
                 </p>
-                <p className="text-slate-600 text-sm leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                   {item.description}
                 </p>
               </div>

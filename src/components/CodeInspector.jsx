@@ -109,23 +109,23 @@ export default function CodeInspector() {
   };
 
   return (
-    <section id="code-inspector" className="relative max-w-6xl mx-auto px-6 py-20 border-t border-slate-200">
+    <section id="code-inspector" className="relative max-w-6xl mx-auto px-6 py-20 border-t border-slate-200 dark:border-slate-800">
       <div className="max-w-4xl mx-auto">
         
         {/* Section Header */}
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700 mb-3">
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-400 mb-3">
           <span>CODE UNDER THE HOOD</span>
         </div>
         
-        <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-          System <span className="text-emerald-600">Architecture & Code</span>
+        <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+          System <span className="text-emerald-600 dark:text-emerald-400">Architecture & Code</span>
         </h2>
-        <p className="text-slate-600 text-base max-w-xl mb-10">
+        <p className="text-slate-600 dark:text-slate-400 text-base max-w-xl mb-10">
           Inspect production code snippets powering my hardware sensors, geofencing algorithms, and 3D web engines.
         </p>
 
         {/* Code Inspector Box */}
-        <div className="rounded-2xl border border-slate-300 bg-slate-900 text-slate-100 shadow-xl overflow-hidden">
+        <div className="rounded-2xl border border-slate-300 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-xl overflow-hidden">
           
           {/* File Tabs Header */}
           <div className="flex flex-wrap items-center justify-between border-b border-slate-800 bg-slate-950 px-4 pt-3">
