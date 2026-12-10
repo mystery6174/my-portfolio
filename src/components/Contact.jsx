@@ -1,22 +1,40 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useReveal } from '../hooks/useReveal';
+import {
+  IconCheck,
+  IconCopy,
+  IconGitHub,
+  IconInstagram,
+  IconLinkedIn,
+  IconMail,
+  IconSend,
+} from './Icons';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedMsg, setCopiedMsg] = useState(false);
+  const [formPrepared, setFormPrepared] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
+  const [ref, isVisible] = useReveal();
 
-  const emailAddress = "adityaasonar22@gmail.com";
+  const emailAddress = 'adityaasonar22@gmail.com';
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);
+  };
+
+  const handleCopyFormattedMessage = () => {
+    const formatted = `To: ${emailAddress}\nSubject: ${formData.subject || 'Portfolio Inquiry'}\nFrom: ${formData.name || 'Visitor'} (${formData.email || 'no-email'})\n\n${formData.message}`;
+    navigator.clipboard.writeText(formatted);
+    setCopiedMsg(true);
+    setTimeout(() => setCopiedMsg(false), 3000);
   };
 
   const handleChange = (e) => {
@@ -25,75 +43,92 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate direct form dispatch
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setFormSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setFormSubmitted(false), 5000);
-    }, 1000);
+    const subject = encodeURIComponent(formData.subject || `Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nReply-To: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+    setFormPrepared(true);
+    setTimeout(() => setFormPrepared(false), 6000);
   };
 
   const socialLinks = [
     {
-      name: "LinkedIn",
-      icon: "💼",
-      url: "https://www.linkedin.com/in/aditya-sonar22/",
-      subtitle: "Connect professionally"
+      name: 'LinkedIn',
+      icon: IconLinkedIn,
+      url: 'https://www.linkedin.com/in/aditya-sonar22/',
+      subtitle: 'Connect professionally',
     },
     {
-      name: "GitHub",
-      icon: "💻",
-      url: "https://github.com/mystery6174",
-      subtitle: "Browse repositories"
+      name: 'GitHub',
+      icon: IconGitHub,
+      url: 'https://github.com/mystery6174',
+      subtitle: 'Browse repositories',
     },
     {
-      name: "Instagram",
-      icon: "📸",
-      url: "https://www.instagram.com/mystery_6174315_/",
-      subtitle: "Follow update feed"
-    }
+      name: 'Instagram',
+      icon: IconInstagram,
+      url: 'https://www.instagram.com/mystery_6174315_/',
+      subtitle: 'Follow update feed',
+    },
   ];
 
   return (
-    <section id="contact" className="relative max-w-6xl mx-auto px-6 py-24 border-t border-slate-200 dark:border-slate-800">
-      <div className="max-w-4xl mx-auto space-y-12">
-        
-        {/* Section Header */}
+    <section id="contact" className="relative max-w-6xl mx-auto px-6 py-24">
+      <div className="neu-divider mb-16 opacity-70" />
+      <div ref={ref} className={`max-w-5xl mx-auto space-y-10 reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="text-center">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-400 mb-3">
+          <div className="neu-pill inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-mono theme-accent mb-4">
             <span>GET IN TOUCH</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Let's Connect & <span className="text-emerald-600 dark:text-emerald-400">Collaborate</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold theme-text-main tracking-tight uppercase">
+            Let&apos;s Connect &amp; <span className="opacity-80">Collaborate</span>
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base md:text-lg mt-3 max-w-xl mx-auto leading-relaxed">
-            Open for software engineering opportunities, mobile & IoT project collaborations, and degree admission pathways.
+          <p className="theme-text-muted text-base md:text-lg mt-3 max-w-xl mx-auto leading-relaxed">
+            Open for software engineering opportunities, full-stack &amp; mobile projects, and IoT collaborations.
           </p>
         </div>
 
-        {/* Email Quick Action Card */}
-        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-850 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900">
-          <div className="text-left space-y-1">
-            <span className="text-[11px] font-mono uppercase text-slate-500 dark:text-slate-400 tracking-wider">Direct Email Address</span>
-            <div className="text-sm sm:text-base font-mono font-semibold text-emerald-700 dark:text-emerald-400 break-all">
-              {emailAddress}
+        {/* Email & Phone Quick Action Card */}
+        <div className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4 text-left">
+            <div className="neu-inset-sm p-3.5 rounded-2xl theme-accent">
+              <IconMail className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-[11px] font-mono uppercase theme-text-muted tracking-wider">
+                Direct Contact
+              </span>
+              <div className="text-sm sm:text-base font-mono font-semibold theme-text-main break-all">
+                {emailAddress}
+              </div>
+              <div className="text-xs font-mono theme-text-muted mt-0.5">
+                +91-993-051-1858 &bull; Thane, Maharashtra
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2 flex-shrink-0">
+          <div className="flex items-center space-x-3 flex-shrink-0">
             <button
               onClick={handleCopyEmail}
-              className="px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-805 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 transition duration-200"
+              className="neu-btn px-4 py-2.5 rounded-xl text-xs font-mono font-semibold theme-text-main inline-flex items-center gap-1.5"
             >
-              <span>{copied ? '✓ Copied!' : '📋 Copy Email'}</span>
+              {copied ? (
+                <>
+                  <IconCheck className="w-3.5 h-3.5 theme-accent" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <IconCopy className="w-3.5 h-3.5" />
+                  <span>Copy Email</span>
+                </>
+              )}
             </button>
 
             <a
               href={`mailto:${emailAddress}`}
-              className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition duration-200 shadow-sm"
+              className="theme-cta px-5 py-2.5 rounded-xl text-xs font-bold"
             >
               Send Email
             </a>
@@ -101,23 +136,25 @@ export default function Contact() {
         </div>
 
         {/* Direct Message Form */}
-        <div className="glass-panel p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-850 bg-white dark:bg-slate-900 shadow-md">
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Send Me a Direct Message</h3>
-          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-6">
-            Fill out the form below to reach out directly to Aditya.
+        <div className="glass-panel p-6 sm:p-10 rounded-3xl">
+          <h3 className="text-xl font-bold theme-text-main mb-1">Compose a Direct Message</h3>
+          <p className="text-xs font-mono theme-text-muted mb-6">
+            Opens your email client pre-addressed to Aditya, or copy the formatted message directly.
           </p>
 
-          {formSubmitted && (
-            <div className="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center space-x-2">
-              <span className="text-base">✅</span>
-              <span>Thank you! Your message has been sent successfully. Aditya will respond shortly.</span>
+          {formPrepared && (
+            <div className="mb-6 p-4 rounded-2xl neu-inset-sm theme-accent text-xs font-mono flex items-center gap-2.5">
+              <IconCheck className="w-4 h-4 flex-shrink-0" />
+              <span>Your email draft has been opened! You can also email directly at {emailAddress}.</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4 text-left">
-            <div className="grid sm:grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="space-y-5 text-left">
+            <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
+                <label className="block text-xs font-mono font-semibold theme-text-soft mb-2">
+                  Your Name
+                </label>
                 <input
                   type="text"
                   name="name"
@@ -125,12 +162,14 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. Rahul Sharma"
-                  className="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition"
+                  className="neu-inset w-full px-4 py-3 rounded-2xl theme-text-main text-sm placeholder:opacity-50 focus:outline-none transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Email</label>
+                <label className="block text-xs font-mono font-semibold theme-text-soft mb-2">
+                  Your Email
+                </label>
                 <input
                   type="email"
                   name="email"
@@ -138,13 +177,15 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="rahul@example.com"
-                  className="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition"
+                  className="neu-inset w-full px-4 py-3 rounded-2xl theme-text-main text-sm placeholder:opacity-50 focus:outline-none transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Subject</label>
+              <label className="block text-xs font-mono font-semibold theme-text-soft mb-2">
+                Subject
+              </label>
               <input
                 type="text"
                 name="subject"
@@ -152,12 +193,14 @@ export default function Contact() {
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="Project Collaboration / Opportunity"
-                className="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition"
+                className="neu-inset w-full px-4 py-3 rounded-2xl theme-text-main text-sm placeholder:opacity-50 focus:outline-none transition"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Message</label>
+              <label className="block text-xs font-mono font-semibold theme-text-soft mb-2">
+                Message
+              </label>
               <textarea
                 name="message"
                 rows="4"
@@ -165,43 +208,65 @@ export default function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Hello Aditya, I'm reaching out regarding..."
-                className="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition resize-none"
-              ></textarea>
+                className="neu-inset w-full px-4 py-3 rounded-2xl theme-text-main text-sm placeholder:opacity-50 focus:outline-none transition resize-none"
+              />
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-sm disabled:opacity-50"
-            >
-              {isSubmitting ? 'Sending Message...' : 'Send Message 🚀'}
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                className="theme-cta flex-1 py-3.5 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2"
+              >
+                <IconSend className="w-4 h-4" />
+                <span>Send via Email App</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyFormattedMessage}
+                className="neu-btn px-5 py-3.5 rounded-2xl font-mono font-semibold text-xs theme-text-main inline-flex items-center justify-center gap-2"
+              >
+                {copiedMsg ? (
+                  <>
+                    <IconCheck className="w-4 h-4 theme-accent" />
+                    <span>Message Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <IconCopy className="w-4 h-4 theme-accent" />
+                    <span>Copy Message</span>
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         </div>
 
         {/* Social Cards */}
-        <div className="grid sm:grid-cols-3 gap-4 pt-2">
-          {socialLinks.map((link, idx) => (
-            <a
-              key={idx}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 flex flex-col items-center justify-center transition duration-200 group bg-white dark:bg-slate-900"
-            >
-              <span className="text-3xl mb-3 group-hover:scale-105 transition-transform duration-200">
-                {link.icon}
-              </span>
-              <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                {link.name}
-              </span>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
-                {link.subtitle}
-              </span>
-            </a>
-          ))}
+        <div className="grid sm:grid-cols-3 gap-5 pt-2">
+          {socialLinks.map((link, idx) => {
+            const SocialIcon = link.icon;
+            return (
+              <a
+                key={idx}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-card p-6 rounded-3xl flex flex-col items-center justify-center group"
+              >
+                <span className="neu-inset-sm p-3.5 rounded-2xl mb-3 group-hover:scale-105 transition-transform duration-200 theme-accent">
+                  <SocialIcon className="w-5 h-5" />
+                </span>
+                <span className="text-sm font-bold theme-text-main">
+                  {link.name}
+                </span>
+                <span className="text-xs font-mono theme-text-muted mt-1">
+                  {link.subtitle}
+                </span>
+              </a>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

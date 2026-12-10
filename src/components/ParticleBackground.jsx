@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
@@ -20,7 +20,7 @@ export default function ParticleBackground() {
     const mouse = {
       x: null,
       y: null,
-      radius: 150
+      radius: 150,
     };
 
     const handleMouseMove = (e) => {
@@ -36,19 +36,18 @@ export default function ParticleBackground() {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    const particleCount = Math.min(Math.floor(window.innerWidth / 20), 60);
+    const particleCount = Math.min(Math.floor(window.innerWidth / 22), 55);
     const particles = [];
 
     class Particle {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 1;
-        this.vx = (Math.random() - 0.5) * 0.6;
-        this.vy = (Math.random() - 0.5) * 0.6;
-        // Light Theme: Emerald Teal (#059669) or Slate Navy (#334155)
-        this.color = Math.random() > 0.4 ? 'rgba(5, 150, 105, ' : 'rgba(51, 65, 85, ';
-        this.alpha = Math.random() * 0.4 + 0.25;
+        this.size = Math.random() * 2 + 0.9;
+        this.vx = (Math.random() - 0.5) * 0.55;
+        this.vy = (Math.random() - 0.5) * 0.55;
+        this.warm = Math.random() > 0.35;
+        this.alpha = Math.random() * 0.35 + 0.2;
       }
 
       update() {
@@ -65,10 +64,8 @@ export default function ParticleBackground() {
 
           if (distance < mouse.radius) {
             const force = (mouse.radius - distance) / mouse.radius;
-            const directionX = dx / distance;
-            const directionY = dy / distance;
-            this.x -= directionX * force * 2;
-            this.y -= directionY * force * 2;
+            this.x -= (dx / distance) * force * 2;
+            this.y -= (dy / distance) * force * 2;
           }
         }
       }
@@ -77,9 +74,14 @@ export default function ParticleBackground() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         const isDark = document.documentElement.classList.contains('dark');
-        const colorPrefix = this.color.includes('51, 65, 85') 
-          ? (isDark ? 'rgba(148, 163, 184, ' : 'rgba(51, 65, 85, ')
-          : (isDark ? 'rgba(16, 185, 129, ' : 'rgba(5, 150, 105, ');
+        // Dark = Butter Cream & Soft Blush on Burgundy; Light = Deep Burgundy & Maroon on Cream
+        const colorPrefix = isDark
+          ? this.warm
+            ? 'rgba(243, 230, 154, '
+            : 'rgba(223, 185, 179, '
+          : this.warm
+            ? 'rgba(82, 15, 23, '
+            : 'rgba(127, 49, 57, ';
         ctx.fillStyle = colorPrefix + this.alpha + ')';
         ctx.fill();
       }
@@ -100,8 +102,9 @@ export default function ParticleBackground() {
           if (distance < maxDistance) {
             const opacity = 1 - distance / maxDistance;
             const isDark = document.documentElement.classList.contains('dark');
-            const strokeColor = isDark ? `rgba(16, 185, 129, ${opacity * 0.18})` : `rgba(5, 150, 105, ${opacity * 0.22})`;
-            ctx.strokeStyle = strokeColor;
+            ctx.strokeStyle = isDark
+              ? `rgba(243, 230, 154, ${opacity * 0.16})`
+              : `rgba(82, 15, 23, ${opacity * 0.16})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
@@ -137,7 +140,7 @@ export default function ParticleBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-80"
+      className="fixed inset-0 pointer-events-none z-0 opacity-75"
     />
   );
 }

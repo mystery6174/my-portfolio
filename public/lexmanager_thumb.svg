@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="55%" stop-color="#141B2D" />
+      <stop offset="100%" stop-color="#071917" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.25" cy="0.25" r="0.6">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.82" cy="0.72" r="0.55">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2638" />
+      <stop offset="100%" stop-color="#161C2B" />
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <!-- Background & Ambient Glows -->
+  <rect width="1200" height="720" fill="url(#bg)" />
+  <rect width="1200" height="720" fill="url(#glow1)" />
+  <rect width="1200" height="720" fill="url(#glow2)" />
+
+  <!-- Subtle Grid -->
+  <g stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200M0 630H1200" />
+    <path d="M120 0V720M240 0V720M360 0V720M480 0V720M600 0V720M720 0V720M840 0V720M960 0V720M1080 0V720" />
+  </g>
+
+  <!-- Desktop Portal Frame -->
+  <g filter="url(#shadow)">
+    <rect x="86" y="74" width="880" height="560" rx="22" fill="#182030" stroke="#334155" stroke-width="1.5" />
+    <!-- Top Window Bar -->
+    <rect x="86" y="74" width="880" height="52" rx="22" fill="#121826" />
+    <rect x="86" y="108" width="880" height="18" fill="#121826" />
+    <line x1="86" y1="126" x2="966" y2="126" stroke="#283449" stroke-width="1" />
+    <circle cx="118" cy="100" r="6" fill="#EF4444" fill-opacity="0.85" />
+    <circle cx="140" cy="100" r="6" fill="#F59E0B" fill-opacity="0.85" />
+    <circle cx="162" cy="100" r="6" fill="#10B981" fill-opacity="0.85" />
+
+    <!-- Brand Pill in Header -->
+    <rect x="200" y="88" width="210" height="24" rx="8" fill="#1E293B" stroke="#334155" />
+    <text x="218" y="104" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11" font-weight="600">LexManager // Portal</text>
+
+    <!-- Role Badge -->
+    <rect x="786" y="87" width="154" height="26" rx="13" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.45" />
+    <circle cx="804" cy="100" r="4" fill="#10B981" />
+    <text x="816" y="104" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="600">JWT RBAC Active</text>
+
+    <!-- Left Sidebar -->
+    <rect x="86" y="126" width="198" height="508" rx="0" fill="#141B29" />
+    <line x1="284" y1="126" x2="284" y2="634" stroke="#283449" stroke-width="1" />
+
+    <!-- Scales Emblem + Logo -->
+    <rect x="108" y="148" width="38" height="38" rx="11" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.45" />
+    <path d="M127 156V178M119 178H135M117 162L127 159L137 162M117 162L114 170A3 3 0 0 0 120 170L117 162ZM137 162L134 170A3 3 0 0 0 140 170L137 162Z" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="156" y="165" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">LexManager</text>
+    <text x="156" y="180" fill="#64748B" font-family="ui-monospace, monospace" font-size="10">Legal Suite v2.0</text>
+
+    <!-- Sidebar Nav Items -->
+    <rect x="104" y="206" width="162" height="36" rx="10" fill="#3B82F6" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.45" />
+    <text x="122" y="229" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Case Docket</text>
+    <text x="122" y="268" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Case Solver &amp; AI</text>
+    <text x="122" y="304" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Hearing Calendar</text>
+    <text x="122" y="340" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Client Portal</text>
+    <text x="122" y="376" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Billing &amp; Ledger</text>
+    <text x="122" y="412" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Legal Notices</text>
+    <text x="122" y="448" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Partner Approvals</text>
+
+    <!-- Bottom DB Status Card -->
+    <rect x="104" y="544" width="162" height="68" rx="12" fill="#1B2436" stroke="#2B374E" />
+    <circle cx="122" cy="566" r="4" fill="#10B981" />
+    <text x="134" y="570" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11" font-weight="600">PostgreSQL DB</text>
+    <text x="120" y="592" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Flask API · Connected</text>
+
+    <!-- Main Content Area -->
+    <!-- Top KPI Row -->
+    <rect x="308" y="148" width="198" height="88" rx="14" fill="url(#cardGrad)" stroke="#2A354C" />
+    <text x="326" y="174" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">ACTIVE DOCKETS</text>
+    <text x="326" y="208" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="26" font-weight="800">42</text>
+    <rect x="410" y="190" width="78" height="22" rx="6" fill="#10B981" fill-opacity="0.16" />
+    <text x="421" y="205" fill="#34D399" font-family="ui-monospace, monospace" font-size="10" font-weight="600">eCourts</text>
+
+    <rect x="524" y="148" width="198" height="88" rx="14" fill="url(#cardGrad)" stroke="#2A354C" />
+    <text x="542" y="174" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">HEARINGS THIS WEEK</text>
+    <text x="542" y="208" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="26" font-weight="800">11</text>
+    <rect x="614" y="190" width="90" height="22" rx="6" fill="#3B82F6" fill-opacity="0.16" />
+    <text x="625" y="205" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Reminders</text>
+
+    <rect x="740" y="148" width="202" height="88" rx="14" fill="url(#cardGrad)" stroke="#2A354C" />
+    <text x="758" y="174" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">CLIENT PORTAL LINKS</text>
+    <text x="758" y="208" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="26" font-weight="800">100%</text>
+    <rect x="850" y="190" width="76" height="22" rx="6" fill="#10B981" fill-opacity="0.16" />
+    <text x="863" y="205" fill="#34D399" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Tokenized</text>
+
+    <!-- Case Solver Card -->
+    <rect x="308" y="256" width="388" height="216" rx="16" fill="url(#cardGrad)" stroke="#2D3A54" />
+    <text x="330" y="286" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Case Solver &amp; Precedent Matrix</text>
+    <text x="330" y="305" fill="#64748B" font-family="ui-monospace, monospace" font-size="10.5">CNR Verified · Strategy, Chronology &amp; Witnesses</text>
+    <rect x="330" y="324" width="344" height="36" rx="9" fill="#131926" stroke="#263248" />
+    <circle cx="348" cy="342" r="4" fill="#10B981" />
+    <text x="362" y="346" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Landmark Precedent Imported</text>
+    <text x="614" y="346" fill="#34D399" font-family="ui-monospace, monospace" font-size="10.5">READY</text>
+
+    <rect x="330" y="370" width="344" height="36" rx="9" fill="#131926" stroke="#263248" />
+    <circle cx="348" cy="388" r="4" fill="#3B82F6" />
+    <text x="362" y="392" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Evidence Vault · 50MB Media Sync</text>
+    <text x="614" y="392" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10.5">CLOUD</text>
+
+    <rect x="330" y="416" width="344" height="36" rx="9" fill="#131926" stroke="#263248" />
+    <circle cx="348" cy="434" r="4" fill="#F59E0B" />
+    <text x="362" y="438" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Counsel Allocation &amp; Task Stage</text>
+    <text x="614" y="438" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="10.5">TRACKED</text>
+
+    <!-- Analytics / Billing Card -->
+    <rect x="714" y="256" width="228" height="216" rx="16" fill="url(#cardGrad)" stroke="#2D3A54" />
+    <text x="734" y="286" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Billing Ledger</text>
+    <text x="734" y="305" fill="#64748B" font-family="ui-monospace, monospace" font-size="10.5">Fee &amp; Expense Analytics</text>
+    <!-- Bar chart -->
+    <rect x="742" y="395" width="22" height="50" rx="5" fill="#334155" />
+    <rect x="774" y="368" width="22" height="77" rx="5" fill="#3B82F6" fill-opacity="0.7" />
+    <rect x="806" y="382" width="22" height="63" rx="5" fill="#334155" />
+    <rect x="838" y="346" width="22" height="99" rx="5" fill="#10B981" />
+    <rect x="870" y="360" width="22" height="85" rx="5" fill="#3B82F6" />
+    <rect x="902" y="330" width="22" height="115" rx="5" fill="url(#accentBar)" />
+
+    <!-- Bottom Chronology Strip -->
+    <rect x="308" y="492" width="634" height="118" rx="16" fill="url(#cardGrad)" stroke="#2D3A54" />
+    <text x="330" y="522" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Automated Workflow &amp; Role Hierarchy</text>
+    <line x1="330" y1="564" x2="910" y2="564" stroke="#334155" stroke-width="2" />
+    <circle cx="350" cy="564" r="7" fill="#10B981" />
+    <text x="332" y="592" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Client Intake</text>
+    <circle cx="525" cy="564" r="7" fill="#3B82F6" />
+    <text x="502" y="592" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Partner Review</text>
+    <circle cx="715" cy="564" r="7" fill="#10B981" />
+    <text x="692" y="592" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Hearing Alert</text>
+    <circle cx="890" cy="564" r="7" fill="#34D399" />
+    <text x="862" y="592" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Client Portal</text>
+  </g>
+
+  <!-- Companion Capacitor Android Mobile Card -->
+  <g filter="url(#shadow)">
+    <rect x="900" y="210" width="232" height="444" rx="30" fill="#111827" stroke="#475569" stroke-width="2" />
+    <rect x="914" y="228" width="204" height="408" rx="22" fill="#1A2234" />
+    <!-- Dynamic Island / Notch -->
+    <rect x="980" y="238" width="72" height="14" rx="7" fill="#0B1120" />
+    <text x="932" y="278" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LexManager</text>
+    <text x="932" y="294" fill="#34D399" font-family="ui-monospace, monospace" font-size="9.5">Capacitor Android App</text>
+
+    <rect x="930" y="314" width="172" height="72" rx="12" fill="#232D42" stroke="#334155" />
+    <text x="944" y="336" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">NEXT HEARING</text>
+    <text x="944" y="356" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="700">High Court · Bench IV</text>
+    <text x="944" y="374" fill="#34D399" font-family="ui-monospace, monospace" font-size="10">Reminder Armed</text>
+
+    <rect x="930" y="400" width="172" height="72" rx="12" fill="#232D42" stroke="#334155" />
+    <text x="944" y="422" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">CLIENT SHARE LINK</text>
+    <text x="944" y="442" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Secure Case Status</text>
+    <text x="944" y="460" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10">Token Verified</text>
+
+    <rect x="930" y="486" width="172" height="58" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4" />
+    <text x="944" y="512" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Upload Evidence</text>
+    <text x="944" y="530" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="9.5">PDF · Image · Video</text>
+
+    <rect x="930" y="562" width="172" height="44" rx="10" fill="url(#accentBar)" />
+    <text x="976" y="589" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Open Docket</text>
+  </g>
+</svg>

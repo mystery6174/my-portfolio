@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#520F17" />
+  <rect x="36" y="36" width="1128" height="558" rx="32" fill="#460B12" stroke="#F3E69A" stroke-opacity="0.22" stroke-width="2" />
+
+  <rect x="86" y="96" width="248" height="36" rx="18" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.35" />
+  <circle cx="110" cy="114" r="5" fill="#F3E69A" />
+  <text x="126" y="119" fill="#F3E69A" font-family="ui-monospace, monospace" font-size="13" font-weight="700">SOFTWARE &amp; SYSTEMS</text>
+
+  <text x="86" y="236" fill="#F3E69A" font-family="system-ui, sans-serif" font-size="84" font-weight="800" letter-spacing="-1">ADITYA SONAR</text>
+  <text x="86" y="294" fill="#EAD4BE" font-family="system-ui, sans-serif" font-size="28" font-weight="500">
+    Full-Stack Web Platforms · Mobile Apps · Smart IoT · ML Analytics
+  </text>
+
+  <g font-family="ui-monospace, monospace" font-size="16" font-weight="700">
+    <rect x="86" y="364" width="180" height="46" rx="14" fill="#F3E69A" />
+    <text x="122" y="393" fill="#4B0D14">LexManager</text>
+
+    <rect x="284" y="364" width="180" height="46" rx="14" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.35" />
+    <text x="322" y="393" fill="#F6EBAA">EduSign IoT</text>
+
+    <rect x="482" y="364" width="212" height="46" rx="14" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.35" />
+    <text x="514" y="393" fill="#F6EBAA">Sentinel AI ML</text>
+
+    <rect x="712" y="364" width="206" height="46" rx="14" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.35" />
+    <text x="742" y="393" fill="#F6EBAA">SIH Grand Finalist</text>
+  </g>
+
+  <text x="86" y="520" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="18">
+    KCCEMSR B.E (IT) · Python · Flask · React · Flutter · ESP32 · PostgreSQL
+  </text>
+</svg>
