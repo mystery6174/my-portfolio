@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sBg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34080D" />
+      <stop offset="55%" stop-color="#520F17" />
+      <stop offset="100%" stop-color="#260509" />
+    </linearGradient>
+    <linearGradient id="creamBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F3E69A" />
+      <stop offset="100%" stop-color="#E2CB72" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#sBg)" />
+  <g stroke="#F3E69A" stroke-opacity="0.06">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200M0 630H1200" />
+    <path d="M120 0V720M240 0V720M360 0V720M480 0V720M600 0V720M720 0V720M840 0V720M960 0V720M1080 0V720" />
+  </g>
+
+  <!-- Main Dashboard Frame -->
+  <rect x="76" y="64" width="1048" height="592" rx="26" fill="#430B12" stroke="#F3E69A" stroke-opacity="0.22" stroke-width="2" />
+  <rect x="76" y="64" width="1048" height="56" rx="26" fill="#34080D" />
+  <rect x="76" y="100" width="1048" height="20" fill="#34080D" />
+  <circle cx="112" cy="92" r="6" fill="#F3E69A" fill-opacity="0.9" />
+  <circle cx="134" cy="92" r="6" fill="#F3E69A" fill-opacity="0.55" />
+  <circle cx="156" cy="92" r="6" fill="#F3E69A" fill-opacity="0.3" />
+  <text x="196" y="97" fill="#F6EBAA" font-family="ui-monospace, monospace" font-size="13" font-weight="700">SENTINEL // AI ROAD SAFETY PREDICTIVE DASHBOARD</text>
+
+  <rect x="920" y="79" width="178" height="26" rx="13" fill="#F3E69A" />
+  <text x="944" y="96" fill="#4B0D14" font-family="ui-monospace, monospace" font-size="11" font-weight="700">RANDOM FOREST ML</text>
+
+  <!-- KPI Row -->
+  <rect x="108" y="148" width="236" height="96" rx="16" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.16" />
+  <text x="128" y="176" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="11">RISK PROPENSITY INDEX</text>
+  <text x="128" y="218" fill="#F3E69A" font-family="system-ui, sans-serif" font-size="34" font-weight="800">89.4%</text>
+
+  <rect x="366" y="148" width="236" height="96" rx="16" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.16" />
+  <text x="386" y="176" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="11">REGIONAL ZONES SCORED</text>
+  <text x="386" y="218" fill="#F6EBAA" font-family="system-ui, sans-serif" font-size="34" font-weight="800">36</text>
+
+  <rect x="624" y="148" width="236" height="96" rx="16" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.16" />
+  <text x="644" y="176" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="11">STREAMLIT PAGES</text>
+  <text x="644" y="218" fill="#F6EBAA" font-family="system-ui, sans-serif" font-size="34" font-weight="800">Multi-View</text>
+
+  <rect x="882" y="148" width="210" height="96" rx="16" fill="#520F17" stroke="#F3E69A" stroke-opacity="0.16" />
+  <text x="902" y="176" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="11">MODEL ENGINE</text>
+  <text x="902" y="214" fill="#F3E69A" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Scikit-Learn</text>
+
+  <!-- Main Trend & Risk Chart Card -->
+  <rect x="108" y="268" width="600" height="352" rx="18" fill="#3A090F" stroke="#F3E69A" stroke-opacity="0.15" />
+  <text x="134" y="302" fill="#F6EBAA" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Regional Accident Risk &amp; Severity Forecast</text>
+  <text x="134" y="324" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="11">Random Forest Classifier · Feature Importance &amp; Hotspot Ranking</text>
+
+  <!-- Gridlines -->
+  <line x1="134" y1="365" x2="676" y2="365" stroke="#F3E69A" stroke-opacity="0.08" />
+  <line x1="134" y1="425" x2="676" y2="425" stroke="#F3E69A" stroke-opacity="0.08" />
+  <line x1="134" y1="485" x2="676" y2="485" stroke="#F3E69A" stroke-opacity="0.08" />
+  <line x1="134" y1="545" x2="676" y2="545" stroke="#F3E69A" stroke-opacity="0.14" />
+
+  <!-- Bars -->
+  <rect x="158" y="455" width="38" height="90" rx="8" fill="#7D202A" />
+  <rect x="222" y="410" width="38" height="135" rx="8" fill="#9E2D39" />
+  <rect x="286" y="438" width="38" height="107" rx="8" fill="#7D202A" />
+  <rect x="350" y="376" width="38" height="169" rx="8" fill="url(#creamBar)" />
+  <rect x="414" y="402" width="38" height="143" rx="8" fill="#C99397" />
+  <rect x="478" y="356" width="38" height="189" rx="8" fill="url(#creamBar)" />
+  <rect x="542" y="424" width="38" height="121" rx="8" fill="#9E2D39" />
+  <rect x="606" y="388" width="38" height="157" rx="8" fill="#E2CB72" />
+
+  <!-- Right Feature Importance / Hotspot Matrix -->
+  <rect x="732" y="268" width="360" height="352" rx="18" fill="#3A090F" stroke="#F3E69A" stroke-opacity="0.15" />
+  <text x="756" y="302" fill="#F6EBAA" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Risk Factor Weights</text>
+  <text x="756" y="324" fill="#D9B2AD" font-family="ui-monospace, monospace" font-size="11">Predictive Feature Contributions</text>
+
+  <text x="756" y="372" fill="#F6EBAA" font-family="ui-monospace, monospace" font-size="12">Traffic Density</text>
+  <rect x="756" y="384" width="308" height="12" rx="6" fill="#260509" />
+  <rect x="756" y="384" width="268" height="12" rx="6" fill="url(#creamBar)" />
+
+  <text x="756" y="432" fill="#F6EBAA" font-family="ui-monospace, monospace" font-size="12">Weather &amp; Visibility</text>
+  <rect x="756" y="444" width="308" height="12" rx="6" fill="#260509" />
+  <rect x="756" y="444" width="224" height="12" rx="6" fill="url(#creamBar)" />
+
+  <text x="756" y="492" fill="#F6EBAA" font-family="ui-monospace, monospace" font-size="12">Junction Geometry</text>
+  <rect x="756" y="504" width="308" height="12" rx="6" fill="#260509" />
+  <rect x="756" y="504" width="188" height="12" rx="6" fill="#D9B2AD" />
+
+  <text x="756" y="552" fill="#F6EBAA" font-family="ui-monospace, monospace" font-size="12">Time-of-Day Peak</text>
+  <rect x="756" y="564" width="308" height="12" rx="6" fill="#260509" />
+  <rect x="756" y="564" width="154" height="12" rx="6" fill="#C99397" />
+</svg>

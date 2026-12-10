@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 848" fill="none">
+  <rect width="1200" height="848" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1200" height="8" fill="#86BC25" />
+
+  <!-- Deloitte Wordmark -->
+  <text x="86" y="128" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" letter-spacing="-1">
+    Deloitte<tspan fill="#86BC25">.</tspan>
+  </text>
+
+  <line x1="86" y1="158" x2="756" y2="158" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <text x="86" y="218" fill="#334155" font-family="system-ui, sans-serif" font-size="44" font-weight="800">
+    Aditya Sonar
+  </text>
+  <text x="86" y="274" fill="#334155" font-family="system-ui, sans-serif" font-size="38" font-weight="800">
+    Technology Job Simulation
+  </text>
+
+  <text x="86" y="346" fill="#475569" font-family="system-ui, sans-serif" font-size="28" font-weight="500">
+    Certificate of Completion
+  </text>
+  <text x="86" y="384" fill="#475569" font-family="system-ui, sans-serif" font-size="22" font-weight="500">
+    December 3rd, 2026
+  </text>
+
+  <line x1="86" y1="490" x2="1114" y2="490" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <text x="86" y="532" fill="#475569" font-family="system-ui, sans-serif" font-size="14.5">
+    Over the period of December 2026, Aditya Sonar has completed practical tasks in:
+  </text>
+  <text x="86" y="572" fill="#1E293B" font-family="system-ui, sans-serif" font-size="15.5" font-weight="600">
+    Coding
+  </text>
+  <text x="86" y="596" fill="#1E293B" font-family="system-ui, sans-serif" font-size="15.5" font-weight="600">
+    Development
+  </text>
+
+  <!-- Signature Block -->
+  <g transform="translate(780, 540)">
+    <path d="M12 22 C28 10 42 12 46 24 C48 30 56 14 66 16 C74 18 76 28 84 22 C92 16 102 18 110 24" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" />
+    <text x="0" y="64" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Tina McCreery</text>
+    <text x="0" y="84" fill="#475569" font-family="system-ui, sans-serif" font-size="14.5">Chief Human</text>
+    <text x="0" y="102" fill="#475569" font-family="system-ui, sans-serif" font-size="14.5">Resources Officer,</text>
+    <text x="0" y="120" fill="#475569" font-family="system-ui, sans-serif" font-size="14.5">Deloitte</text>
+  </g>
+
+  <text x="86" y="726" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">
+    Enrolment Verification Code 6b11500a84a8cee318a0b63f  |  User Verification Code 6b114890789866f17a052766  |  Issued by Forage
+  </text>
+</svg>

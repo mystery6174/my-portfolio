@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" fill="none">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1200" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090E1A" />
+      <stop offset="100%" stop-color="#0D1926" />
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#archBg)" />
+  <g stroke="#94A3B8" stroke-opacity="0.06">
+    <path d="M0 85H1200M0 170H1200M0 255H1200M0 340H1200M0 425H1200M0 510H1200M0 595H1200" />
+    <path d="M150 0V680M300 0V680M450 0V680M600 0V680M750 0V680M900 0V680M1050 0V680" />
+  </g>
+
+  <text x="64" y="68" fill="#10B981" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2">SYSTEM ARCHITECTURE // LEXMANAGER</text>
+  <text x="64" y="102" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="28" font-weight="800">Full-Stack Legal Practice &amp; Case Management Pipeline</text>
+
+  <!-- Connecting Lines -->
+  <path d="M330 245H435M330 445H435M745 340H855M745 215H855M745 470H855" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6 5" />
+
+  <!-- Column 1: Clients -->
+  <rect x="64" y="160" width="266" height="170" rx="18" fill="url(#nodeGrad)" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="88" y="196" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">WEB CLIENT</text>
+  <text x="88" y="226" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">AngularJS Portal</text>
+  <text x="88" y="256" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Neumorphic Dark/Light UI</text>
+  <text x="88" y="280" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Case Solver, Calendar &amp; Billing</text>
+  <text x="88" y="304" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Tokenized Client Portal View</text>
+
+  <rect x="64" y="360" width="266" height="170" rx="18" fill="url(#nodeGrad)" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="88" y="396" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">MOBILE CLIENT</text>
+  <text x="88" y="426" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Capacitor Android</text>
+  <text x="88" y="456" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">com.lawfirm.manager</text>
+  <text x="88" y="480" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">On-the-go Hearing Updates</text>
+  <text x="88" y="504" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Evidence Media Uploads</text>
+
+  <!-- Column 2: Flask API -->
+  <rect x="435" y="160" width="310" height="370" rx="20" fill="url(#nodeGrad)" stroke="#10B981" stroke-width="2" />
+  <rect x="459" y="186" width="136" height="26" rx="8" fill="#10B981" fill-opacity="0.16" />
+  <text x="472" y="203" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CORE BACKEND</text>
+  <text x="459" y="242" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Python Flask API</text>
+
+  <rect x="459" y="266" width="262" height="54" rx="10" fill="#0B1220" stroke="#334155" />
+  <text x="476" y="290" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">JWT Auth &amp; Partner RBAC</text>
+  <text x="476" y="308" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">@token_required · @senior_partner</text>
+
+  <rect x="459" y="332" width="262" height="54" rx="10" fill="#0B1220" stroke="#334155" />
+  <text x="476" y="356" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Case Strategy &amp; Precedents</text>
+  <text x="476" y="374" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">eCourts Judgments · Chronology</text>
+
+  <rect x="459" y="398" width="262" height="54" rx="10" fill="#0B1220" stroke="#334155" />
+  <text x="476" y="422" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Legal Notices &amp; Billing</text>
+  <text x="476" y="440" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">Fee Ledger · Expense Tracking</text>
+
+  <rect x="459" y="464" width="262" height="44" rx="10" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.35" />
+  <text x="476" y="491" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="600">50MB Multi-Format Uploads</text>
+
+  <!-- Column 3: Data & Services -->
+  <rect x="855" y="160" width="280" height="110" rx="16" fill="url(#nodeGrad)" stroke="#334155" stroke-width="1.5" />
+  <text x="879" y="196" fill="#34D399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">RELATIONAL DATA</text>
+  <text x="879" y="224" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="19" font-weight="700">PostgreSQL</text>
+  <text x="879" y="248" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Users, Cases, Hearings, Billing</text>
+
+  <rect x="855" y="286" width="280" height="110" rx="16" fill="url(#nodeGrad)" stroke="#334155" stroke-width="1.5" />
+  <text x="879" y="322" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STORAGE ENGINE</text>
+  <text x="879" y="350" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Cloud &amp; Local Vault</text>
+  <text x="879" y="374" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Evidence Docs, Images &amp; Videos</text>
+
+  <rect x="855" y="412" width="280" height="118" rx="16" fill="url(#nodeGrad)" stroke="#334155" stroke-width="1.5" />
+  <text x="879" y="448" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">AUTOMATION &amp; AI</text>
+  <text x="879" y="476" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Reminders &amp; AI</text>
+  <text x="879" y="500" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12.5">Email Alerts · Gemini Strategy Gen</text>
+
+  <!-- Footer bar -->
+  <text x="64" y="615" fill="#64748B" font-family="ui-monospace, monospace" font-size="12">Security: HS256 JWT · Werkzeug Password Hashing · Role-Based Access Revocation · Tokenized Client Links</text>
+</svg>
