@@ -18,6 +18,8 @@ const getAssetPath = (path) => {
   return baseUrl + encodeURI(cleanPath);
 };
 
+const isVideoFile = (path) => /\.(mp4|webm|ogg)$/i.test(path || '');
+
 const GITHUB_PROFILE_REPOS = 'https://github.com/mystery6174?tab=repositories';
 
 const projectData = [
@@ -47,7 +49,21 @@ Core Engineering Capabilities:
     tags: ['Python', 'Flask', 'PostgreSQL', 'AngularJS', 'Capacitor', 'JWT Auth', 'REST API'],
     githubUrl: GITHUB_PROFILE_REPOS,
     thumbnail: 'lexmanager_thumb.svg',
-    images: ['lexmanager_thumb.svg', 'lexmanager_architecture.svg'],
+    images: [
+      'lexmanager_thumb.svg',
+      'lexmanager_architecture.svg',
+      'lexmanager_1_dashboard.png',
+      'lexmanager_2_matter_notice.png',
+      'lexmanager_3_docket_directory.jpg',
+      'lexmanager_4_case_summary.jpg',
+      'lexmanager_5_case_brief_pdf.jpg',
+      'lexmanager_6_documents_folder.jpg',
+      'lexmanager_7_billing_invoice.jpg',
+      'lexmanager_8_invoice_pdf.png',
+      'lexmanager_9_case_strategy.jpg',
+      'lexmanager_10_client_portal.png',
+      'lexmanager_11_profile_settings.png',
+    ],
     documents: [],
   },
   {
@@ -73,7 +89,16 @@ Core Capabilities:
     tags: ['Python', 'Random Forest', 'Scikit-Learn', 'Streamlit', 'Data Mining'],
     githubUrl: GITHUB_PROFILE_REPOS,
     thumbnail: 'sentinel_thumb.svg',
-    images: ['sentinel_thumb.svg'],
+    images: [
+      'sentinel_thumb.svg',
+      'sentinel_1_dashboard.jpg',
+      'sentinel_2_map_pins.jpg',
+      'sentinel_3_risk_heatmap.jpg',
+      'sentinel_4_map_clusters.jpg',
+      'sentinel_5_live_alerts.png',
+      'sentinel_6_analytics_charts.png',
+      'sentinel_7_kpi_header.png',
+    ],
     documents: [],
   },
   {
@@ -97,7 +122,17 @@ This project delivers a rich interactive 3D web experience featuring scroll-driv
     liveUrl: 'https://mystery6174.github.io/Food-truck-mumbai/',
     githubUrl: GITHUB_PROFILE_REPOS,
     thumbnail: 'foodtruck_thumb.png',
-    images: ['foodtruck_thumb.png', 'foodtruck_interior.png'],
+    images: [
+      'foodtruck_thumb.png',
+      'foodtruck_interior.png',
+      'foodtruck_1_order_drawer.png',
+      'foodtruck_2_menu_drawer.png',
+      'foodtruck_3_sourcing_roast.jpg',
+      'foodtruck_4_story_truck.jpg',
+      'foodtruck_5_confection_magic.jpg',
+      'foodtruck_6_cta_bakery.jpg',
+      'foodtruck_demo.mp4',
+    ],
     documents: [],
   },
   {
@@ -654,11 +689,22 @@ export default function Projects() {
               {modalTab === 'gallery' && (
                 <div className="space-y-4">
                   <div className="relative neu-inset rounded-2xl overflow-hidden p-3 min-h-[350px] flex items-center justify-center">
-                    <img
-                      src={getAssetPath(activeProject.images[selectedImageIdx])}
-                      alt={`${activeProject.title} image view ${selectedImageIdx + 1}`}
-                      className="max-h-[480px] w-auto object-contain mx-auto rounded-xl shadow-sm"
-                    />
+                    {isVideoFile(activeProject.images[selectedImageIdx]) ? (
+                      <video
+                        key={activeProject.images[selectedImageIdx]}
+                        src={getAssetPath(activeProject.images[selectedImageIdx])}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="max-h-[480px] w-full max-w-4xl mx-auto rounded-xl shadow-sm bg-black"
+                      />
+                    ) : (
+                      <img
+                        src={getAssetPath(activeProject.images[selectedImageIdx])}
+                        alt={`${activeProject.title} image view ${selectedImageIdx + 1}`}
+                        className="max-h-[480px] w-auto object-contain mx-auto rounded-xl shadow-sm"
+                      />
+                    )}
 
                     {activeProject.images.length > 1 && (
                       <>
@@ -669,7 +715,7 @@ export default function Projects() {
                             )
                           }
                           className="neu-btn absolute left-4 theme-text-main w-10 h-10 rounded-full flex items-center justify-center"
-                          aria-label="Previous image"
+                          aria-label="Previous media"
                         >
                           ‹
                         </button>
@@ -680,15 +726,20 @@ export default function Projects() {
                             )
                           }
                           className="neu-btn absolute right-4 theme-text-main w-10 h-10 rounded-full flex items-center justify-center"
-                          aria-label="Next image"
+                          aria-label="Next media"
                         >
                           ›
                         </button>
                       </>
                     )}
 
-                    <div className="neu-pill absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-mono theme-text-main">
-                      Image {selectedImageIdx + 1} of {activeProject.images.length}
+                    <div
+                      className={`neu-pill absolute left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs font-mono theme-text-main ${
+                        isVideoFile(activeProject.images[selectedImageIdx]) ? 'top-4' : 'bottom-4'
+                      }`}
+                    >
+                      {isVideoFile(activeProject.images[selectedImageIdx]) ? 'Video' : 'Image'}{' '}
+                      {selectedImageIdx + 1} of {activeProject.images.length}
                     </div>
                   </div>
 
@@ -701,7 +752,14 @@ export default function Projects() {
                           selectedImageIdx === idx ? 'neu-pill ring-2 ring-[#F3E69A]' : 'neu-inset-sm opacity-70 hover:opacity-100'
                         }`}
                       >
-                        <img src={getAssetPath(imgUrl)} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover rounded-lg" />
+                        {isVideoFile(imgUrl) ? (
+                          <div className="w-full h-full rounded-lg bg-[#2A060B] flex flex-col items-center justify-center text-[10px] font-mono theme-accent gap-0.5">
+                            <span className="text-sm leading-none">&#9654;</span>
+                            <span>VIDEO</span>
+                          </div>
+                        ) : (
+                          <img src={getAssetPath(imgUrl)} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover rounded-lg" />
+                        )}
                       </button>
                     ))}
                   </div>
