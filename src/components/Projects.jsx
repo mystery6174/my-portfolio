@@ -312,7 +312,7 @@ export default function Projects() {
                       <IconSparkles className="w-3 h-3" />
                       <span>{project.badge}</span>
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-[#34080D]/85 backdrop-blur-md text-[#F6EBAA] text-[11px] font-mono font-semibold">
+                    <span className="px-3 py-1 rounded-full bg-[#34080D]/85 dark:bg-[#0A0E14]/90 backdrop-blur-md text-[#F6EBAA] dark:text-[#34D399] text-[11px] font-mono font-semibold">
                       {project.category}
                     </span>
                   </div>
@@ -405,7 +405,7 @@ export default function Projects() {
                       }}
                     />
 
-                    <div className="absolute top-3 left-3 bg-[#34080D]/85 backdrop-blur-md text-[#F6EBAA] text-[11px] font-mono px-3 py-1 rounded-lg font-semibold shadow-sm">
+                    <div className="absolute top-3 left-3 bg-[#34080D]/85 dark:bg-[#0A0E14]/90 backdrop-blur-md text-[#F6EBAA] dark:text-[#34D399] text-[11px] font-mono px-3 py-1 rounded-lg font-semibold shadow-sm">
                       {project.category}
                     </div>
 
@@ -423,7 +423,7 @@ export default function Projects() {
                     )}
 
                     {!project.liveUrl && project.documents?.length > 0 && (
-                      <div className="absolute top-3 right-3 bg-[#34080D]/85 backdrop-blur-md text-[#F6EBAA] text-[10px] font-mono px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 font-medium shadow-sm">
+                      <div className="absolute top-3 right-3 bg-[#34080D]/85 dark:bg-[#0A0E14]/90 backdrop-blur-md text-[#F6EBAA] dark:text-[#34D399] text-[10px] font-mono px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 font-medium shadow-sm">
                         <IconFileText className="w-3 h-3" />
                         <span>
                           {project.documents.length} Attachment{project.documents.length > 1 ? 's' : ''}
@@ -437,8 +437,8 @@ export default function Projects() {
                       </div>
                     )}
 
-                    <div className="absolute inset-0 bg-[#2A060B]/65 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <span className="px-4 py-2 rounded-xl bg-[#F3E69A] text-[#4B0D14] text-xs font-bold shadow-md inline-flex items-center gap-2">
+                    <div className="absolute inset-0 bg-[#2A060B]/65 dark:bg-[#0A0E14]/75 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <span className="px-4 py-2 rounded-xl bg-[#F3E69A] dark:bg-[#34D399] text-[#4B0D14] dark:text-[#0A0E14] text-xs font-bold shadow-md inline-flex items-center gap-2">
                         <span>Explore Details</span>
                         <IconArrowRight className="w-3.5 h-3.5" />
                       </span>
@@ -514,7 +514,7 @@ export default function Projects() {
       {/* Interactive Neumorphic Detail Modal */}
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#260509]/75 p-4 sm:p-6 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#260509]/75 dark:bg-[#000000]/80 p-4 sm:p-6 backdrop-blur-md animate-fade-in"
           onClick={() => setActiveProject(null)}
         >
           <div
@@ -679,7 +679,7 @@ export default function Projects() {
                       <img
                         src={getAssetPath(activeProject.images[0])}
                         alt={`${activeProject.title} preview`}
-                        className="w-full max-h-72 object-contain rounded-xl bg-[#2A060B]"
+                        className="w-full max-h-72 object-contain rounded-xl bg-[#2A060B] dark:bg-[#0A0E14]"
                       />
                     </div>
                   )}
@@ -749,11 +749,11 @@ export default function Projects() {
                         key={idx}
                         onClick={() => setSelectedImageIdx(idx)}
                         className={`flex-shrink-0 w-24 h-16 rounded-xl overflow-hidden transition p-1 ${
-                          selectedImageIdx === idx ? 'neu-pill ring-2 ring-[#F3E69A]' : 'neu-inset-sm opacity-70 hover:opacity-100'
+                          selectedImageIdx === idx ? 'neu-pill ring-2 ring-[#F3E69A] dark:ring-[#34D399]' : 'neu-inset-sm opacity-70 hover:opacity-100'
                         }`}
                       >
                         {isVideoFile(imgUrl) ? (
-                          <div className="w-full h-full rounded-lg bg-[#2A060B] flex flex-col items-center justify-center text-[10px] font-mono theme-accent gap-0.5">
+                          <div className="w-full h-full rounded-lg bg-[#2A060B] dark:bg-[#0A0E14] flex flex-col items-center justify-center text-[10px] font-mono theme-accent gap-0.5">
                             <span className="text-sm leading-none">&#9654;</span>
                             <span>VIDEO</span>
                           </div>

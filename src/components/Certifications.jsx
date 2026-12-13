@@ -216,8 +216,8 @@ export default function Certifications() {
                       alt={item.title}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-[#2A060B]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                      <span className="px-3.5 py-1.5 rounded-xl bg-[#F3E69A] text-[#4B0D14] text-xs font-bold inline-flex items-center gap-1.5 shadow-md">
+                    <div className="absolute inset-0 bg-[#2A060B]/60 dark:bg-[#0A0E14]/75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                      <span className="px-3.5 py-1.5 rounded-xl bg-[#F3E69A] dark:bg-[#34D399] text-[#4B0D14] dark:text-[#0A0E14] text-xs font-bold inline-flex items-center gap-1.5 shadow-md">
                         <IconEye className="w-3.5 h-3.5" />
                         <span>Inspect Certificate</span>
                       </span>
@@ -274,7 +274,7 @@ export default function Certifications() {
       {/* Certificate Lightbox Modal */}
       {activeCert && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#260509]/75 p-4 sm:p-6 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#260509]/75 dark:bg-[#000000]/80 p-4 sm:p-6 backdrop-blur-md animate-fade-in"
           onClick={() => setActiveCert(null)}
         >
           <div

@@ -22,7 +22,7 @@ function App() {
       const savedTheme = localStorage.getItem('portfolio_theme');
       if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
     }
-    return 'dark'; // Default: Deep Burgundy & Butter Cream
+    return 'dark'; // Default: Developer Terminal
   });
 
   useEffect(() => {
@@ -50,11 +50,11 @@ function App() {
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
-    <div className="min-h-screen bg-[#F3E69A] dark:bg-[#520F17] theme-text-main font-sans antialiased selection:bg-[#F3E69A]/30 selection:text-[#FBF5D6] relative transition-colors duration-300 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F3E69A] dark:bg-[#1C1F26] theme-text-main font-sans antialiased selection:bg-[#520F17]/20 dark:selection:bg-[#34D399]/25 dark:selection:text-[#ECFDF5] relative transition-colors duration-300 overflow-x-hidden">
       {/* Subtle Ambient Editorial Glows */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[820px] h-[420px] rounded-full bg-[#F3E69A]/[0.07] dark:bg-[#F3E69A]/[0.06] blur-[120px]" />
-        <div className="absolute top-1/2 -right-40 w-[520px] h-[520px] rounded-full bg-[#8C2330]/10 dark:bg-[#8C2330]/20 blur-[130px]" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[820px] h-[420px] rounded-full bg-[#F3E69A]/[0.07] dark:bg-[#34D399]/[0.08] blur-[120px]" />
+        <div className="absolute top-1/2 -right-40 w-[520px] h-[520px] rounded-full bg-[#8C2330]/10 dark:bg-[#2D3642]/30 blur-[130px]" />
       </div>
 
       {/* Interactive Constellation Particles */}

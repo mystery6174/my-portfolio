@@ -17,7 +17,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#260509]/75 p-4 sm:p-6 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#260509]/75 dark:bg-[#000000]/80 p-4 sm:p-6 backdrop-blur-md animate-fade-in"
       onClick={onClose}
     >
       <div
@@ -67,7 +67,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         </div>
 
         {/* Recessed PDF Frame */}
-        <div className="neu-inset flex-1 rounded-2xl overflow-hidden p-2 bg-[#34080D]/40">
+        <div className="neu-inset flex-1 rounded-2xl overflow-hidden p-2 bg-[#34080D]/40 dark:bg-[#0A0E14]/60">
           <iframe
             src={resumeUrl}
             title="Aditya Sonar Resume"

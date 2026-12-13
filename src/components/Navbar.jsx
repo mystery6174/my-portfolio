@@ -88,8 +88,8 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette, onOpenResu
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 bg-[#F3E69A]/92 dark:bg-[#520F17]/92 backdrop-blur-md ${
-        scrolled ? 'shadow-[0_10px_24px_-6px_rgba(75,13,20,0.22)] dark:shadow-[0_12px_28px_-6px_rgba(20,3,6,0.65)]' : ''
+      className={`sticky top-0 z-40 transition-all duration-300 bg-[#F3E69A]/92 dark:bg-[#1C1F26]/92 backdrop-blur-md ${
+        scrolled ? 'shadow-[0_10px_24px_-6px_rgba(75,13,20,0.22)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.65)]' : ''
       }`}
     >
       {/* Top Scroll Progress Bar */}
@@ -154,7 +154,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette, onOpenResu
             onClick={onToggleTheme}
             className="neu-btn p-2.5 rounded-xl theme-text-main"
             aria-label="Toggle theme"
-            title={theme === 'dark' ? 'Switch to Butter Cream theme' : 'Switch to Burgundy theme'}
+            title={theme === 'dark' ? 'Switch to Butter Cream theme' : 'Switch to Developer Terminal theme'}
           >
             <ThemeIcon theme={theme} />
           </button>

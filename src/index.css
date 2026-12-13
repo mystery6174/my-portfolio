@@ -28,22 +28,22 @@
 }
 
 /* ========================================== */
-/* DEEP BURGUNDY (DARK) NEUMORPHIC TOKENS     */
+/* DEVELOPER TERMINAL (DARK) NEUMORPHIC TOKENS */
 /* ========================================== */
 .dark {
-  --neu-bg: #520f17;
-  --neu-surface: #520f17;
-  --neu-shadow-dark: #34080d;
-  --neu-shadow-light: #6f1923;
-  --neu-rim: rgba(243, 230, 154, 0.11);
+  --neu-bg: #1c1f26;
+  --neu-surface: #1c1f26;
+  --neu-shadow-dark: #0a0e14;
+  --neu-shadow-light: #2d3642;
+  --neu-rim: rgba(52, 211, 153, 0.14);
 
-  --text-main: #f6ebaa;
-  --text-soft: #ead4be;
-  --text-muted: #d9b2ad;
-  --accent: #f3e69a;
-  --accent-hover: #fbf2bc;
-  --accent-fg: #4b0d14;
-  --accent-soft: #e2cb72;
+  --text-main: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-fg: #0a0e14;
+  --accent-soft: #10b981;
 }
 
 @layer base {

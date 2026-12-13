@@ -74,11 +74,11 @@ export default function ParticleBackground() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         const isDark = document.documentElement.classList.contains('dark');
-        // Dark = Butter Cream & Soft Blush on Burgundy; Light = Deep Burgundy & Maroon on Cream
+        // Dark = Vibrant Teal & Cool Slate on Terminal; Light = Deep Burgundy & Maroon on Cream
         const colorPrefix = isDark
           ? this.warm
-            ? 'rgba(243, 230, 154, '
-            : 'rgba(223, 185, 179, '
+            ? 'rgba(52, 211, 153, '
+            : 'rgba(148, 163, 184, '
           : this.warm
             ? 'rgba(82, 15, 23, '
             : 'rgba(127, 49, 57, ';
@@ -103,7 +103,7 @@ export default function ParticleBackground() {
             const opacity = 1 - distance / maxDistance;
             const isDark = document.documentElement.classList.contains('dark');
             ctx.strokeStyle = isDark
-              ? `rgba(243, 230, 154, ${opacity * 0.16})`
+              ? `rgba(52, 211, 153, ${opacity * 0.18})`
               : `rgba(82, 15, 23, ${opacity * 0.16})`;
             ctx.lineWidth = 1;
             ctx.beginPath();

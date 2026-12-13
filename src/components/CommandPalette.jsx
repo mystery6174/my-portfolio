@@ -29,7 +29,7 @@ function CommandPaletteInner({ onClose, theme, onToggleTheme, onOpenResume }) {
       { id: 'contact', label: 'Open Contact & Socials', section: 'Navigation', href: '#contact', icon: IconMail },
       {
         id: 'theme',
-        label: `Switch to ${theme === 'dark' ? 'Butter Cream' : 'Deep Burgundy'} Mode`,
+        label: `Switch to ${theme === 'dark' ? 'Butter Cream' : 'Developer Terminal'} Mode`,
         section: 'Actions',
         action: () => {
           onToggleTheme();
@@ -127,7 +127,7 @@ function CommandPaletteInner({ onClose, theme, onToggleTheme, onOpenResume }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-[#260509]/70 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-[#260509]/70 dark:bg-[#000000]/75 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div

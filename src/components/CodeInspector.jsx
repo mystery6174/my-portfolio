@@ -138,15 +138,15 @@ function highlightLine(line) {
     const token = match[0];
     let cls;
     if (token.startsWith('//') || token.startsWith('#')) {
-      cls = 'text-[#A6787B] italic';
+      cls = 'text-[#A6787B] dark:text-[#64748B] italic';
     } else if (token.startsWith('"') || token.startsWith("'")) {
-      cls = 'text-[#F6EBAA]';
+      cls = 'text-[#F6EBAA] dark:text-[#6EE7B7]';
     } else if (token.startsWith('@')) {
-      cls = 'text-[#FDE047]';
+      cls = 'text-[#FDE047] dark:text-[#FBBF24]';
     } else if (/^\d/.test(token)) {
-      cls = 'text-[#F9A8D4]';
+      cls = 'text-[#F9A8D4] dark:text-[#38BDF8]';
     } else {
-      cls = 'text-[#F3E69A] font-semibold';
+      cls = 'text-[#F3E69A] dark:text-[#34D399] font-semibold';
     }
     parts.push(
       <span key={match.index} className={cls}>
@@ -235,16 +235,16 @@ export default function CodeInspector() {
             </span>
           </div>
 
-          {/* Deep Oxblood Terminal */}
-          <div className="rounded-2xl p-5 sm:p-6 overflow-x-auto text-xs sm:text-[13px] font-mono leading-relaxed bg-[#36090E] shadow-[inset_6px_6px_12px_#230408,inset_-6px_-6px_12px_#4B0F16]">
+          {/* Code Terminal Window */}
+          <div className="rounded-2xl p-5 sm:p-6 overflow-x-auto text-xs sm:text-[13px] font-mono leading-relaxed bg-[#36090E] shadow-[inset_6px_6px_12px_#230408,inset_-6px_-6px_12px_#4B0F16] dark:bg-[#0A0E14] dark:shadow-[inset_6px_6px_12px_#000000,inset_-6px_-6px_12px_#2D3642]">
             <table className="w-full border-collapse">
               <tbody>
                 {lines.map((line, i) => (
-                  <tr key={i} className="hover:bg-[#520F17]/40">
-                    <td className="select-none pr-4 text-right text-[#A6787B] w-8 align-top">
+                  <tr key={i} className="hover:bg-[#520F17]/40 dark:hover:bg-[#1C1F26]/70">
+                    <td className="select-none pr-4 text-right text-[#A6787B] dark:text-[#475569] w-8 align-top">
                       {i + 1}
                     </td>
-                    <td className="whitespace-pre text-[#F7ECE1]">{highlightLine(line)}</td>
+                    <td className="whitespace-pre text-[#F7ECE1] dark:text-[#E2E8F0]">{highlightLine(line)}</td>
                   </tr>
                 ))}
               </tbody>
